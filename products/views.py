@@ -1,6 +1,4 @@
-from django.shortcuts import render, redirect
-
-# Create your views here.
+from django.shortcuts import render, redirect, get_object_or_404
 
 from django.contrib import messages
 from .forms import ProductForm
@@ -23,4 +21,19 @@ def product_create(request):
         request,
         'products/product_form.html',
         {'form': form}
+    )
+
+# delete
+def product_delete(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+
+    if request.method == 'POST':
+        product.delete()
+        messages.success(request, 'Product deleted successfully!')
+        return redirect('product_list')
+
+    return render(
+        request,
+        'products/product_confirm_delete.html',
+        {'product': product}
     )

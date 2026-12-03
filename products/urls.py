@@ -4,4 +4,5 @@ from . import views
 
 urlpatterns = [
     path('add/', views.product_create, name='product_create'),
+    path('delete/<int:pk>/', views.product_delete, name='product_delete'),
 ]
